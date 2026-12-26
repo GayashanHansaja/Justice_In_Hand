@@ -60,6 +60,22 @@ Wait while the document chunks are embedded. When the `Ask:` prompt appears, ent
 
 Restart the program after changing documents.
 
+## Run the API
+
+Start the FastAPI server from the repository root:
+
+```sh
+uv run python main.py
+```
+
+Open `http://127.0.0.1:8000/docs` for the interactive API interface, or call:
+
+```sh
+curl -X POST http://127.0.0.1:8000/ask \
+  -H "Content-Type: application/json" \
+  -d "{\"question\":\"Can I work remotely on a tourist ETA?\",\"top_k\":3}"
+```
+
 ## How it works
 
 1. Reads paragraphs from `doc/*.md`.

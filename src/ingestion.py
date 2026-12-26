@@ -1,8 +1,15 @@
+import os
 from pathlib import Path
 from qdrant_client import models
 import ollama
 from db import client
+from dotenv import load_dotenv
 
+load_dotenv()
+
+OLLAMA = os.getenv("OLLAMA")
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL")
+CHAT_MODEL = os.getenv("CHAT_MODEL")
 COLLECTION = "Sl_laws"
 VECTOR_SIZE = 768  # nomic-embed-text output dimension
 
@@ -20,7 +27,7 @@ if not client.collection_exists(COLLECTION):
 points = []
 point_id = 1
 
-for md_file in sorted(Path("docs").glob("*.md")):
+for md_file in sorted(Path("docs/processed").glob("*.md")):
     raw = md_file.read_text(encoding="utf-8")
     _, frontmatter, body = raw.split("---", 2)
 
@@ -40,7 +47,7 @@ for md_file in sorted(Path("docs").glob("*.md")):
 
         embed_input = f"{title}\n{text}"
         vector = ollama.embeddings(
-            model="nomic-embed-text",
+            model= EMBEDDING_MODEL,
             prompt=embed_input,
         )["embedding"]
 

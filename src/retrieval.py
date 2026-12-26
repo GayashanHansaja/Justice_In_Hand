@@ -58,8 +58,15 @@ Follow these rules strictly:
 5. Note at the end: "Note: This is an informational summary of retrieved statutory text, not formal legal advice."
 """
 
-def answer_question(query: str, top_k: int = 4, source_type: str | None = None, debug: bool = True):
-    hits = retrieve_chunks(query, top_k=top_k, source_type=source_type)
+def answer_question(
+    query: str,
+    top_k: int = 4,
+    source_type: str | None = None,
+    debug: bool = True,
+    hits: list | None = None,
+):
+    if hits is None:
+        hits = retrieve_chunks(query, top_k=top_k, source_type=source_type)
 
     if debug:
         print("\n=== RETRIEVED CHUNKS ===")
