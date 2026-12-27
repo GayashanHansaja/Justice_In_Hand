@@ -28,17 +28,18 @@ This project keeps the chunks and their embeddings in memory.
 
    Make sure the Ollama service is running before starting the application. The default Ollama address is `http://localhost:11434`.
 
-3. Create your local environment file from the example. In PowerShell:
-
-   The example configures the Ollama URL and model names:
+3. Create your local environment file from the example. Set `QDRANT_URL` and
+   `QDRANT_API_KEY` to your Qdrant Cloud credentials. `.env` contains deployment
+   values and secrets; app defaults and model names are in `config/config.yaml`.
 
    ```dotenv
    OLLAMA=http://localhost:11434
-   EMBEDDING_MODEL=nomic-embed-text
-   CHAT_MODEL=qwen3:4b-instruct
+   QDRANT_URL=https://your-qdrant-cluster.example
+   QDRANT_API_KEY=replace-with-your-api-key
    ```
 
-   Change these values in `.env` if you use a different Ollama address or models.
+   Change `OLLAMA` if Ollama is running at a different address. Change the
+   embedding and chat model names in `config/config.yaml` when needed.
 
 4. Install the project dependencies:
 
@@ -48,21 +49,36 @@ This project keeps the chunks and their embeddings in memory.
 
 ## Add documents and run
 
-Put one or more `.md` files in the `doc/` directory. The program reads Markdown files directly inside that directory, splitting each file at blank lines to create chunks.
+Put processed Markdown files in `docs/processed/`. Ingestion reads each file
+and creates a vector for each `##` section.
 
-Run the application from the repository root:
+Ingest the Markdown files in `docs/processed` into the configured Qdrant collection:
 
 ```sh
-uv run python rag.py
+uv run python src/ingestion.py
 ```
 
-Wait while the document chunks are embedded. When the `Ask:` prompt appears, enter a question.
+Run ingestion again after changing documents.
 
-Restart the program after changing documents.
+## Run the API
+
+Start the FastAPI server from the repository root:
+
+```sh
+uv run python src/main.py
+```
+
+Open `http://127.0.0.1:8000/docs` for the interactive API interface, or call:
+
+```sh
+curl -X POST http://127.0.0.1:8000/ask \
+  -H "Content-Type: application/json" \
+  -d "{\"question\":\"Can I work remotely on a tourist ETA?\",\"top_k\":3}"
+```
 
 ## How it works
 
-1. Reads paragraphs from `doc/*.md`.
-2. Embeds the paragraphs and each question using the configured Ollama embedding model.
-3. Ranks paragraphs by cosine similarity and selects the top three.
+1. Reads sections from `docs/processed/*.md` and stores their embeddings in Qdrant.
+2. Embeds each question using the configured Ollama embedding model.
+3. Retrieves the configured number of most similar sections from Qdrant.
 4. Sends the question and retrieved context to the configured Ollama chat model, instructing it to answer only from that context.
