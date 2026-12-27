@@ -1,12 +1,7 @@
-import os
-from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 import uvicorn
 from retrieval import answer_question, retrieve_chunks
-from db import client
-
-load_dotenv()
 
 app = FastAPI(
     title="Sri Lanka Immigration Law RAG API",

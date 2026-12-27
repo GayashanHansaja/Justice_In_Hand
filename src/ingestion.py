@@ -3,15 +3,7 @@ from pathlib import Path
 from qdrant_client import models
 import ollama
 from db import client
-from dotenv import load_dotenv
-
-load_dotenv()
-
-OLLAMA = os.getenv("OLLAMA")
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL")
-CHAT_MODEL = os.getenv("CHAT_MODEL")
-COLLECTION = "Sl_laws"
-VECTOR_SIZE = 768  # nomic-embed-text output dimension
+from config import EMBEDDING_MODEL, VECTOR_SIZE, COLLECTION
 
 # 2. Create collection if it doesn't exist
 if not client.collection_exists(COLLECTION):

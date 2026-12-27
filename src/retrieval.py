@@ -1,14 +1,9 @@
 import os
 from pathlib import Path
 from qdrant_client import models
-from dotenv import load_dotenv
 import ollama
 from db import client
-
-load_dotenv()
-OLLAMA = os.getenv("OLLAMA")
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL")
-CHAT_MODEL = os.getenv("CHAT_MODEL")
+from config import EMBEDDING_MODEL, COLLECTION, CHAT_MODEL
 
 # 2. Retrieve from Qdrant Cloud (optional source_type filter)
 def retrieve_chunks(query: str, top_k: int = 4, source_type: str | None = None):
@@ -26,7 +21,7 @@ def retrieve_chunks(query: str, top_k: int = 4, source_type: str | None = None):
         )
 
     response = client.query_points(
-        collection_name="Sl_laws",
+        collection_name=COLLECTION,
         query=query_vec,
         query_filter=query_filter,
         limit=top_k,
