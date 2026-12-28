@@ -1,6 +1,6 @@
 from typing import Dict, List, Optional
 from qdrant_client import QdrantClient, models
-from config import COLLECTION, VECTOR_SIZE, QDRANT_URL, QDRANT_API_KEY
+from src.config import COLLECTION, VECTOR_SIZE, QDRANT_URL, QDRANT_API_KEY
 
 def get_client() -> QdrantClient:
     """Initializes and returns a Qdrant Cloud client using env vars."""
