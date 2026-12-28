@@ -65,7 +65,7 @@ Run ingestion again after changing documents.
 Start the FastAPI server from the repository root:
 
 ```sh
-uv run python src/main.py
+uv run uvicorn src.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Open `http://127.0.0.1:8000/docs` for the interactive API interface, or call:

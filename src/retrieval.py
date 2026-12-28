@@ -1,15 +1,15 @@
 from typing import Dict, List, Optional
 
 from src.embeddings import embed_query
-from src.vectordb import COLLECTION_NAME, get_client, search_vectors
-
+from src.vectordb import get_client, search_vectors
+from src.config import COLLECTION
 
 def retrieve(
     query: str,
     top_k: int = 4,
     min_score: float = 0.40,
     source_type: Optional[str] = None,
-    collection_name: str = COLLECTION_NAME,
+    collection_name: str = COLLECTION,
 ) -> List[Dict]:
     """Embeds the query, searches Qdrant, filters by min_score, and returns clean dicts."""
     if not query or not query.strip():
