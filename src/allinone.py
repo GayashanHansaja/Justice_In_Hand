@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 from qdrant_client import models
 import ollama
-from db import client
+from vectordb import client
 from config import EMBEDDING_MODEL, VECTOR_SIZE, COLLECTION
 
 # 2. Create collection if it doesn't exist

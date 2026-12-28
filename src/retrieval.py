@@ -2,7 +2,7 @@ import os
 from pathlib import Path
 from qdrant_client import models
 import ollama
-from db import client
+from vectordb import client
 from config import EMBEDDING_MODEL, COLLECTION, CHAT_MODEL
 
 # 2. Retrieve from Qdrant Cloud (optional source_type filter)
