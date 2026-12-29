@@ -9,12 +9,12 @@ from src.llm import generate_answer
 NO_CONTEXT_REPLY = (
     "The provided statutory provisions do not contain enough information to answer this."
 )
-
+REFUSAL_PREFIX = "the provided statutory provisions do not contain enough information"
 
 def run_query_pipeline(
     question: str,
     top_k: int = 4,
-    min_score: float = 0.40,
+    min_score: float = 0.50,
     source_type: Optional[str] = None,
 ) -> Dict:
     """Runs retrieve -> prompt -> generate and returns answer + cited sources."""
@@ -39,11 +39,20 @@ def run_query_pipeline(
         user_prompt=user_prompt,
     )
 
+    did_refuse = REFUSAL_PREFIX in answer.lower()
+    if did_refuse:
+        return {
+            "question": question,
+            "answer": NO_CONTEXT_REPLY,
+            "sources": [],
+        }
+    
     sources: List[Dict] = [
         {
             "doc_id": c["doc_id"],
             "source_type": c["source_type"],
             "section_title": c["section_title"],
+            #"text": c.get("text", ""),  # temporary for faithfulness eval
             "dense_score": c.get("score"),
             "bm25_score": c.get("bm25_score"),
             "rrf_score": c.get("rrf_score"),

@@ -7,7 +7,7 @@ from src.config import COLLECTION
 def retrieve(
     query: str,
     top_k: int = 4,
-    min_score: float = 0.40,
+    min_score: float = 0.50,
     source_type: Optional[str] = None,
     collection_name: str = COLLECTION,
 ) -> List[Dict]:

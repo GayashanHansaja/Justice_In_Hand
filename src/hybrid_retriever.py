@@ -126,6 +126,8 @@ def reciprocal_rank_fusion(
         rrf_scores[doc_id] = rrf_scores.get(doc_id, 0.0) + 1.0 / (k + rank)
         if doc_id not in doc_map:
             doc_map[doc_id] = doc
+        else:
+            doc_map[doc_id]["bm25_score"] = doc.get("bm25_score")
 
     ranked_ids = sorted(rrf_scores.keys(), key=lambda x: rrf_scores[x], reverse=True)
 

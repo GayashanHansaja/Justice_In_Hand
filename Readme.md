@@ -1,5 +1,5 @@
 # RAG Scratch
-
+![alt text](image.png)
 A small, learning-focused Retrieval-Augmented Generation (RAG) project. It reads Markdown files, splits them into paragraph-sized chunks, creates embeddings with Ollama, retrieves the three most similar chunks for each question, and asks an Ollama chat model to answer using that context.
 
 This project keeps the chunks and their embeddings in memory.
