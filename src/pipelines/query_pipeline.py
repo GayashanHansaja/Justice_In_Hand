@@ -1,6 +1,7 @@
 from typing import Dict, List, Optional
 
-from src.retrieval import retrieve
+#from src.retrieval import retrieve
+from src.hybrid_retriever import hybrid_retrieve
 from src.prompts import SYSTEM_PROMPT, build_user_prompt
 from src.llm import generate_answer
 
@@ -17,10 +18,10 @@ def run_query_pipeline(
     source_type: Optional[str] = None,
 ) -> Dict:
     """Runs retrieve -> prompt -> generate and returns answer + cited sources."""
-    chunks = retrieve(
+    chunks = hybrid_retrieve(
         query=question,
         top_k=top_k,
-        min_score=min_score,
+        min_dense_score=min_score,
         source_type=source_type,
     )
 
@@ -43,7 +44,10 @@ def run_query_pipeline(
             "doc_id": c["doc_id"],
             "source_type": c["source_type"],
             "section_title": c["section_title"],
-            "score": c["score"],
+            "dense_score": c.get("score"),
+            "bm25_score": c.get("bm25_score"),
+            "rrf_score": c.get("rrf_score"),
+
         }
         for c in chunks
     ]
