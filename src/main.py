@@ -1,11 +1,23 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from src.pipelines.query_pipeline import run_query_pipeline
-from src.config import APP_TITLE
+from src.config import APP_TITLE, ALLOWED_ORIGINS
 
 app = FastAPI(
     title=APP_TITLE,
     version="1.0.0",
+)
+
+raw_origins = ALLOWED_ORIGINS
+allowed_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=allowed_origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 class QueryRequest(BaseModel):
