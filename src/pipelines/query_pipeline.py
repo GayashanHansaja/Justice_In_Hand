@@ -52,7 +52,7 @@ def run_query_pipeline(
             "doc_id": c["doc_id"],
             "source_type": c["source_type"],
             "section_title": c["section_title"],
-            "text": c.get("text", ""),  # temporary for faithfulness eval
+            # "text": c.get("text", ""),  # temporary for faithfulness eval
             "dense_score": c.get("score"),
             "bm25_score": c.get("bm25_score"),
             "rrf_score": c.get("rrf_score"),
