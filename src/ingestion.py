@@ -49,13 +49,13 @@ def load_markdown_file(file_path: Path) -> Dict:
 
 
 
-def load_directory(raw_dir: str | Path = "docs/processed") -> List[Dict]:
-    """Loads all supported raw files from docs/processed."""
+def load_directory(raw_dir: str | Path = "docs/raw") -> List[Dict]:
+    """Loads all supported raw files from docs/raw."""
     raw_path = Path(raw_dir)
     if not raw_path.exists():
         raise FileNotFoundError(f"Raw data directory not found: {raw_path}")
 
-    documents: List[Dict] = []
+    documents = []
     for file_path in sorted(raw_path.iterdir()):
         if not file_path.is_file():
             continue
